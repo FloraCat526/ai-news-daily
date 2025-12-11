@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ai-news-daily
+    runtime: docker
+    repo: https://github.com/YOUR_USERNAME/ai-news-daily
+    region: singapore  # 亚洲区域，延迟更低
+    branch: main
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: QQ_EMAIL
+        sync: false
+      - key: QQ_AUTH_CODE
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite:///./news.db
+      - key: TZ
+        value: Asia/Shanghai
