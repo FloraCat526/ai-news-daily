@@ -1,0 +1,12 @@
+version: 0.1
+
+build:
+  builder: dockerfile
+  dockerfile: Dockerfile
+
+deploy:
+  numReplicas: 1
+  startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+  environmentVariables:
+    PORT: 8000
+    PYTHONUNBUFFERED: true
